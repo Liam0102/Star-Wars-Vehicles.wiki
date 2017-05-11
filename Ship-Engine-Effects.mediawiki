@@ -1,0 +1,89 @@
+== Ship Engine Effects ==
+''How to add and customize them.''
+
+=== Code to insert ===
+''This should go in the client section of your ship code.''
+<pre>
+
+function ENT:Think()
+
+		local p = LocalPlayer();
+
+		local Flying = self:GetNWBool("Flying"..self.Vehicle);
+
+		if(Flying) then
+
+		self:Effects(); //Call the effects when the ship is flying.
+
+	end
+
+	self.BaseClass.Think(self)
+
+end
+
+function ENT:Effects()
+
+	local normal = (self:GetForward() * -1):GetNormalized() // More or less the direction. You can leave this for the most part (If it's going the opposite way, then change it 1 not -1)
+
+	local roll = math.Rand(-90,90) // Random roll so the effect isn't completely static (Useful for heatwave type)
+
+	local p = LocalPlayer()	// Player (duh)
+
+	local id = self:EntIndex(); //Need this later on.
+
+	//Get the engine pos the same way you get weapon pos
+
+	self.EnginePos = {
+
+		self:GetPos()+self:GetForward()*-470+self:GetUp()*157+self:GetRight()*-197,
+
+		self:GetPos()+self:GetForward()*-470+self:GetUp()*157+self:GetRight()*197,
+
+		self:GetPos()+self:GetForward()*-470+self:GetUp()*-88+self:GetRight()*-297,
+
+		self:GetPos()+self:GetForward()*-470+self:GetUp()*-88+self:GetRight()*297,
+
+	}
+
+	for k,v in pairs(self.EnginePos) do
+
+		local red = self.FXEmitter:Add("sprites/orangecore1",v) // This is where you add the effect. The ones I use are either the current or "sprites/bluecore"
+
+		red:SetVelocity(normal) //Set direction we made earlier
+
+		red:SetDieTime(0.04) //How quick the particle dies. Make it larger if you want the effect to hang around
+
+		red:SetStartAlpha(255) // Self explanitory. How visible it is.
+
+		red:SetEndAlpha(100) // How visible it is at the end
+
+		red:SetStartSize(25) // Start size. Just play around to find the right size.
+
+		red:SetEndSize(5) // End size
+
+		red:SetRoll(roll) // They see me rollin. (They hatin')
+
+		red:SetColor(255,60,0) // Set the colour in RGB. This is more of an overlay colour effect and doesn't change the material source.
+
+		local dynlight = DynamicLight(id + 4096 * k); // Create the "glow"
+
+		dynlight.Pos = v; // Position from the table
+
+ 		dynlight.Brightness = 4; // Brightness, Don't go above 10. It's blinding
+
+		dynlight.Size = 100; // How far it reaches
+
+		dynlight.Decay = 1024; // Not really sure what this does, but I leave it in
+
+		dynlight.R = 255; // Colour R
+
+		dynlight.G = 69; // Colour G
+
+		dynlight.B = 0; // Colour B
+
+		dynlight.DieTime = CurTime()+1; // When the light should die
+
+	end
+
+end
+</pre>
