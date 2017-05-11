@@ -7,7 +7,7 @@ _Listed here are links to available documentation on more advanced and specific 
 
 * How to add seats to your vehicle.
 
-* How to use engine effects to your vehicle. 
+* [How to add and customize engine effects for your vehicle.](https://github.com/Liam0102/Star-Wars-Vehicles/wiki/Ship-Engine-Effects) 
 
 * How to create and use a new functioning flight sound. 
 
