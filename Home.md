@@ -13,6 +13,8 @@ _Listed here are links to available documentation on more advanced and specific 
 
 * How to use a different HUD element. 
 
+* [How to have a cannon/blaster/turret with a moving model. ](https://github.com/Liam0102/Star-Wars-Vehicles/wiki/Turrets,-Cannons,-Blasters,-etc.-;-Moving-models-on-a-vehicle.)
+
 * How to create and add a turret or weaponised passenger seat. 
 
 
