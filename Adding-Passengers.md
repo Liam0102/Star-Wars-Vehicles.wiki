@@ -9,3 +9,7 @@ Then you need to set the position, angles and exit position of the seats like so
 `};`
 
 The format is Position of Seat, Angle of Seat and Exit Position relative to vehicle. If the latter is not set it assumes 0,0,0.
+
+Make sure to do this in ENT:Initialize and before the line:
+
+`self.BaseClass.Initialize(self)`
